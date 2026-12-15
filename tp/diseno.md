@@ -243,7 +243,7 @@ En este flujo técnico, VentaController recibe el payload JSON desde React y del
 
 **Punto de Venta (Mostrador) — alta fidelidad:**
 
-aca falta la imgg
+![Punto de venta - mostrador](puntodeventa.png)
 
 
 **Prototipo navegable (si aplica):** [Abrir prototipo](PEGA_AQUI_EL_ENLACE)
