@@ -243,9 +243,10 @@ En este flujo técnico, VentaController recibe el payload JSON desde React y del
 
 **Punto de Venta (Mostrador) — alta fidelidad:**
 
-`[Insertar imagen o enlace a prototipo navegable: diagramas/ui-pantalla1.png]`
+aca falta la imgg
 
-**Prototipo navegable (si aplica):** [enlace a Figma / similar]
+
+**Prototipo navegable (si aplica):** [Abrir prototipo](PEGA_AQUI_EL_ENLACE)
 
 ---
 
