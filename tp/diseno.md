@@ -248,7 +248,7 @@ En este flujo técnico, VentaController recibe el payload JSON desde React y del
 **Alertas de Vencimiento y Stock Mínimo — alta fidelidad:**
 ![Alertas y stock minimo](stockminimo.png)
 
-**Prototipo navegable (si aplica):** [Abrir prototipo](https://github.com/sffiaiv/ingsw1tp/blob/main/tp/Punto%20de%20venta%20farmacia%20-%20Punto%20de%20venta.html)
+**Prototipo navegable (si aplica):** [Abrir prototipo](https://sffiaiv.github.io/ingsw1tp/tp/Puntodeventa.html)
 
 ---
 
