@@ -46,6 +46,7 @@ El estilo cliente-servidor permite desacoplar la interfaz de mostrador (React) d
 
 ## 2. Diagrama de clases de diseño
 
+```mermaid
 classDiagram
     class VentaController {
         +buscarMedicamentos(req, res)
@@ -77,19 +78,65 @@ classDiagram
     VentaService --> RepositorioBD : persiste
     InventarioService --> RepositorioBD : consulta y actualiza
 
-[Breve descripción de las clases principales, sus responsabilidades y relaciones. Indicar patrones de diseño aplicados dentro de este modelo, si corresponde.]
+```
+## Las clases principales se organizan por responsabilidad:
+
+* **`VentaController`:** Recibe las peticiones HTTP desde el front-end (búsqueda de productos, registro de ventas y cierre de caja) y delega el procesamiento a la capa de servicio.
+* **`VentaService`:** Aplica las reglas de negocio de las ventas, como calcular totales y vueltos, validar disponibilidad y coordinar el registro atómico de la venta.
+* **`InventarioService`:** Gestiona el catálogo y los lotes, verifica fechas de vencimiento y stock, descuenta cantidades vendidas y genera alertas.
+* **`RepositorioBD`:** Centraliza las consultas SQL y las transacciones en PostgreSQL, desacoplando la lógica de negocio del acceso directo a la base de datos.
+
+**Patrones de diseño aplicados:** Se aplican **Controller / Service Layer** para separar la interfaz/rutas de las reglas del negocio, y **Repository** para aislar las consultas y transacciones de base de datos.
 
 ---
 
 ## 3. Diseño de base de datos
 
 **Modelo entidad-relación / diagrama físico:**
+```mermaid
+erDiagram
+    MEDICAMENTOS ||--o{ LOTES_INVENTARIO : "tiene"
+    VENTAS ||--|{ DETALLE_VENTA : "contiene"
+    LOTES_INVENTARIO ||--o{ DETALLE_VENTA : "descuenta"
 
-`[Insertar imagen: diagramas/modelo-er.png]`
+    MEDICAMENTOS {
+        int id_medicamento PK
+        varchar nombre_comercial
+        varchar principio_activo
+        varchar forma_farmaceutica
+        decimal precio_venta
+        boolean activo
+    }
 
+    LOTES_INVENTARIO {
+        int id_lote PK
+        int id_medicamento FK
+        varchar numero_lote
+        int stock_actual
+        int stock_minimo
+        date fecha_vencimiento
+    }
+
+    VENTAS {
+        int id_venta PK
+        timestamp fecha_hora
+        decimal total_pagado
+        decimal monto_recibido
+        decimal vuelto
+    }
+
+    DETALLE_VENTA {
+        int id_detalle PK
+        int id_venta FK
+        int id_lote FK
+        int cantidad
+        decimal precio_unitario
+    }
+    
+```
 **Diccionario de datos (tablas principales):**
 
-### Tabla: [nombre_tabla]
+### Tabla: medicamentos
 
 | Campo | Tipo | Restricciones | Descripción |
 |---|---|---|---|
