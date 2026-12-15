@@ -13,19 +13,69 @@ layout: default
 
 ## 1. Arquitectura del sistema
 
-**Estilo arquitectónico elegido:** [ej. Arquitectura en capas / Cliente-servidor / Microservicios]
+**Estilo arquitectónico elegido:** Arquitectura Cliente-Servidor con separación en capas lógicas en el servidor (Presentación / API REST / Lógica de Negocio / Acceso a Datos).
 
 **Diagrama de arquitectura:**
 
-`[Insertar imagen: diagramas/arquitectura.png]`
+```mermaid
+graph LR
+    subgraph Cliente [Capa de Presentación]
+        UI[Aplicación Web React]
+    end
+
+    subgraph Servidor [Servidor Node.js + Express]
+        API[Rutas / Controladores API REST]
+        SVC[Capa de Servicios / Reglas de Negocio]
+        DAL[Capa de Acceso a Datos / Repositorios]
+    end
+
+    subgraph Persistencia [Capa de Datos]
+        DB[(PostgreSQL)]
+    end
+
+    UI <-->|JSON sobre HTTP/REST| API
+    API --> SVC
+    SVC --> DAL
+    DAL <-->|SQL / Transacciones| DB
+```
 
 **Justificación:** [por qué se eligió este estilo para este proyecto]
 
 ---
+El estilo cliente-servidor permite desacoplar la interfaz de mostrador (React) de la lógica de negocio y el acceso a la base de datos (Node.js + Express y PostgreSQL). Para una mini farmacia con un puesto principal en el mostrador (y posible consulta desde otro equipo o navegador), centralizar las reglas de validación, el cálculo de totales/vuelto y las transacciones de inventario en el servidor evita inconsistencias de datos y facilita el mantenimiento del código.
 
 ## 2. Diagrama de clases de diseño
 
-`[Insertar imagen: diagramas/clases-diseno.png]`
+classDiagram
+    class VentaController {
+        +buscarMedicamentos(req, res)
+        +crearVenta(req, res)
+        +obtenerCierreCaja(req, res)
+    }
+
+    class VentaService {
+        +registrarVenta(datosVenta)
+        +calcularTotales(items, montoRecibido)
+        +validarDisponibilidad(loteId, cantidad)
+    }
+
+    class InventarioService {
+        +listarMedicamentos()
+        +crearOModificarMedicamento(datos)
+        +descontarStock(loteId, cantidad)
+        +obtenerAlertas()
+    }
+
+    class RepositorioBD {
+        +ejecutarTransaccion(callback)
+        +consultarLotesDisponibles(termino)
+        +guardarVenta(venta, detalles)
+    }
+
+    VentaController --> VentaService : delega
+    VentaService --> InventarioService : valida y descuenta
+    VentaService --> RepositorioBD : persiste
+    InventarioService --> RepositorioBD : consulta y actualiza
 
 [Breve descripción de las clases principales, sus responsabilidades y relaciones. Indicar patrones de diseño aplicados dentro de este modelo, si corresponde.]
 
