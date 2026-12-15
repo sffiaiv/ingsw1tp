@@ -245,8 +245,10 @@ En este flujo técnico, VentaController recibe el payload JSON desde React y del
 
 ![Punto de venta - mostrador](puntodeventa.png)
 
+**Alertas de Vencimiento y Stock Mínimo — alta fidelidad:**
+![Alertas y stock minimo](stockminimo.png)
 
-**Prototipo navegable (si aplica):** [Abrir prototipo]([PEGA_AQUI_EL_ENLACE](https://claude.ai/artifact/6AtJqq8favpj9XcpFSJE1e#page-dcb81aee8d83))
+**Prototipo navegable (si aplica):** [Abrir prototipo](PEGA_AQUI_EL_ENLACE)
 
 ---
 
