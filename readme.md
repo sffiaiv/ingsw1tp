@@ -4,19 +4,21 @@ Repositorio académico de la asignatura Ingeniería de Software, donde se organi
 
 ## Estructura del repositorio
 
+```text
 .
 ├── ejercitarios/              # Guías y resoluciones de ejercicios por unidad
 │   ├── unidad-01/
-│   └── unidad-02/
-│   └── unidad-03/
-│   └── unidad-04/
+│   ├── unidad-02/
+│   ├── unidad-03/
+│   ├── unidad-04/
 │   └── unidad-5/
 ├── tp/                        # Documentación y prototipos del Trabajo Práctico (FarmaClick)
 │   ├── index.md               # Portada / índice del proyecto
 │   ├── conceptualizacion.md   # Entrega 1: Conceptualización
 │   ├── analisis.md            # Entrega 2: Análisis
-│   ├── diseno.md              # Entrega 3: Diseño
+│   └── diseno.md              # Entrega 3: Diseño
 └── README.md                  # Información general del repositorio
+```
 
 
 ## Ejercitarios
@@ -57,6 +59,6 @@ Base de datos: PostgreSQL
 - Edgar Juan Manuel Galeano Verón
 - Sofía Esther Vargas Vallejos
 
-## Asignatura: Ingeniería de Software I
+### Asignatura: Ingeniería de Software I
 
 Año: 2026
