@@ -25,11 +25,11 @@ Repositorio académico de la asignatura Ingeniería de Software, donde se organi
 
 Actividades y resoluciones prácticas desarrolladas durante el cursado de la materia:
 
-* **Unidad 1:** [Ver carpeta](ejercitarios/unidad-01/) 
-* **Unidad 2:** [Ver carpeta](ejercitarios/unidad-02/)
-* **Unidad 3:** [Ver carpeta](ejercitarios/unidad-03/)
-* **Unidad 4:** [Ver carpeta](ejercitarios/unidad-04/)
-* **Unidad 5:** [Ver carpeta](ejercitarios/unidad-5/)
+* **Unidad 1:** [Ver carpeta](ejercitarios/unidad-01/respuestas.md) 
+* **Unidad 2:** [Ver carpeta](ejercitarios/unidad-02/respuestas.md)
+* **Unidad 3:** [Ver carpeta](ejercitarios/unidad-03/respuestas.md)
+* **Unidad 4:** [Ver carpeta](ejercitarios/unidad-04/respuestas.md)
+* **Unidad 5:** [Ver carpeta](ejercitarios/unidad-5/respuestas.md)
 
 ## Trabajo Práctico: FarmaClick
 
